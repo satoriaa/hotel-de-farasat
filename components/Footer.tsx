@@ -86,8 +86,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2 border-t border-amber-200/20 pt-6 text-xs text-red-100/60 sm:flex-row sm:justify-between">
           <span>
-            © {new Date().getFullYear()} {HOTEL_INFO.name}. Seluruh hak cipta
-            dilindungi.
+            © 2026 {HOTEL_INFO.name}. Seluruh hak cipta dilindungi.
           </span>
           <span>
             Check-in {HOTEL_INFO.checkIn}, check-out {HOTEL_INFO.checkOut}
