@@ -74,7 +74,7 @@ export default function Navbar() {
         <nav
           id="menu-mobile"
           aria-label="Menu utama"
-          className="absolute inset-x-0 top-full bg-amber-50 px-4 pb-5 pt-2 text-red-950 shadow-xl md:hidden"
+          className="mobile-menu-enter absolute inset-x-0 top-full bg-amber-50 px-4 pb-5 pt-2 text-red-950 shadow-xl md:hidden"
         >
           {NAV_LINKS.map((item) => (
             <a

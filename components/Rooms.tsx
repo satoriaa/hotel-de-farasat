@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Marcellus } from "next/font/google";
 import { ROOMS, HOTEL_INFO } from "@/data/hotel";
 import { Users, Maximize, MessageCircle, Check, BedDouble } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const display = Marcellus({ subsets: ["latin"], weight: "400" });
 
@@ -9,7 +10,7 @@ export default function Rooms() {
   return (
     <section id="kamar" className="bg-amber-50 py-20 text-red-950 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-14 max-w-xl">
+        <Reveal className="mb-14 max-w-xl">
           <h2 className={`${display.className} text-4xl md:text-5xl`}>
             Pilihan Kamar
           </h2>
@@ -17,10 +18,10 @@ export default function Rooms() {
             Bersih, nyaman, dan harga terjangkau untuk setiap kebutuhan
             perjalanan Anda.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {ROOMS.map((room) => {
+          {ROOMS.map((room, index) => {
             const waText = encodeURIComponent(
               `Halo ${HOTEL_INFO.name}, saya ingin menanyakan ketersediaan kamar ${room.name}.`
             );
@@ -28,10 +29,12 @@ export default function Rooms() {
             const { image } = room as typeof room & { image?: string };
 
             return (
-              <article
+              <Reveal
                 key={room.name}
-                className="group flex flex-col rounded-b-2xl rounded-t-[10rem] border border-red-950/10 bg-white p-3 transition-colors hover:border-amber-500"
+                delay={index * 90}
+                className="h-full"
               >
+              <article className="group flex h-full flex-col rounded-b-2xl rounded-t-[10rem] border border-red-950/10 bg-white p-3 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-[0_16px_40px_rgba(69,10,10,0.10)]">
                 {/* Foto berbingkai lengkung, senada dengan hero */}
                 <div className="relative h-64 overflow-hidden rounded-t-[9.25rem] bg-red-950">
                   {image ? (
@@ -98,6 +101,7 @@ export default function Rooms() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

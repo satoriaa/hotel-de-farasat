@@ -1,5 +1,5 @@
 import { Marcellus } from "next/font/google";
-import { HOTEL_INFO } from "@/data/hotel";
+import { HOTEL_INFO, REDDOORZ_URL } from "@/data/hotel";
 
 const display = Marcellus({ subsets: ["latin"], weight: "400" });
 
@@ -11,6 +11,7 @@ const NAV_LINKS = [
 ];
 
 const OTA_LINKS = [
+  { name: "RedDoorz", href: REDDOORZ_URL },
   {
     name: "Traveloka",
     href: "https://www.traveloka.com/id-id/hotel/indonesia/de-farasat-hotel-syariah-redpartner-9000004123456",
